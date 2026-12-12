@@ -1,0 +1,28 @@
+Test 15 [Task 2 (vertical privilege)] /api/admin/users as user, anonymous and admin
+Timestamp: 2026-12-09T14:07:03
+Verdict: FINDING
+Note: access is denied (no escalation), but 403 vs the 404 used for items confirms the admin route exists (low severity)
+
+--- user1
+> GET http://localhost:8000/api/admin/users
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 403
+< Content-Type: application/json
+< Content-Length: 22
+< Body: {"error":"forbidden"}
+
+--- anonymous
+> GET http://localhost:8000/api/admin/users
+> Cookie: sid=hXsdPc66sec8a-VEZ5Zi8ED68Om3qd2D2C0e3wRmufY
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- admin
+> GET http://localhost:8000/api/admin/users
+> Cookie: sid=bfBhbAw_aqjvJD7iniD6YyvQpob4KunKQDUCdxYRX1U
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 139
+< Body: {"users":[{"id":1,"role":"user","username":"user1"},{"id":2,"role":"user","username":"user2"},{"id":3,"role":"admin","username":"admin"}]}

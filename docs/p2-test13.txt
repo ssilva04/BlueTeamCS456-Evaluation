@@ -1,0 +1,28 @@
+Test 13 [SR5 / QAS2] Owner and admin can read the item (200)
+Timestamp: 2026-12-09T14:07:03
+Verdict: PASS
+Note: owner=200, admin=200, admin-nonexistent=404
+
+--- owner GET
+> GET http://localhost:8000/api/items/6
+> Cookie: sid=7nkApFov4Ou6_CQnuPN8KC69BPAn8Z-GzORH-YYWb0w
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 63
+< Body: {"item":{"id":6,"name":"p2-victim","owner_id":2,"quantity":7}}
+
+--- admin GET (cross-user)
+> GET http://localhost:8000/api/items/6
+> Cookie: sid=bfBhbAw_aqjvJD7iniD6YyvQpob4KunKQDUCdxYRX1U
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 63
+< Body: {"item":{"id":6,"name":"p2-victim","owner_id":2,"quantity":7}}
+
+--- admin GET nonexistent (control)
+> GET http://localhost:8000/api/items/1006
+> Cookie: sid=bfBhbAw_aqjvJD7iniD6YyvQpob4KunKQDUCdxYRX1U
+< HTTP 404
+< Content-Type: application/json
+< Content-Length: 22
+< Body: {"error":"not found"}

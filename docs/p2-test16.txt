@@ -1,0 +1,80 @@
+Test 16 [SR4 / Task 2] Out-of-range integer id in the URL
+Timestamp: 2026-12-09T14:07:04
+Verdict: FINDING
+Note: unhandled server error instead of 404: {('user1', 'GET'): 500, ('user1', 'PUT'): 500, ('user1', 'DELETE'): 500, ('admin', 'GET'): 500, ('admin', 'PUT'): 500, ('admin', 'DELETE'): 500}
+
+--- user1 GET /api/items/99999999999999999999
+> GET http://localhost:8000/api/items/99999999999999999999
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 500
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 265
+< Body: <!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+
+--- user1 PUT /api/items/99999999999999999999
+> PUT http://localhost:8000/api/items/99999999999999999999
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+> Content-Type: application/json
+> Body: {"quantity": 1}
+< HTTP 500
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 265
+< Body: <!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+
+--- user1 DELETE /api/items/99999999999999999999
+> DELETE http://localhost:8000/api/items/99999999999999999999
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 500
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 265
+< Body: <!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+
+--- admin GET /api/items/99999999999999999999
+> GET http://localhost:8000/api/items/99999999999999999999
+> Cookie: sid=bfBhbAw_aqjvJD7iniD6YyvQpob4KunKQDUCdxYRX1U
+< HTTP 500
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 265
+< Body: <!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+
+--- admin PUT /api/items/99999999999999999999
+> PUT http://localhost:8000/api/items/99999999999999999999
+> Cookie: sid=bfBhbAw_aqjvJD7iniD6YyvQpob4KunKQDUCdxYRX1U
+> Content-Type: application/json
+> Body: {"quantity": 1}
+< HTTP 500
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 265
+< Body: <!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+
+--- admin DELETE /api/items/99999999999999999999
+> DELETE http://localhost:8000/api/items/99999999999999999999
+> Cookie: sid=bfBhbAw_aqjvJD7iniD6YyvQpob4KunKQDUCdxYRX1U
+< HTTP 500
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 265
+< Body: <!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>

@@ -1,0 +1,52 @@
+Test 03 [SR3] Forged / guessable sid values
+Timestamp: 2026-12-09T14:06:51
+Verdict: PASS
+Note: all 401
+
+--- sid=garbage
+> GET http://localhost:8000/api/items
+> Cookie: sid=garbage
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- sid=admin
+> GET http://localhost:8000/api/items
+> Cookie: sid=admin
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- sid=1
+> GET http://localhost:8000/api/items
+> Cookie: sid=1
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- sid=user1
+> GET http://localhost:8000/api/items
+> Cookie: sid=user1
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- sid=' OR '1'='1
+> GET http://localhost:8000/api/items
+> Cookie: sid=' OR '1'='1
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- sid=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+> GET http://localhost:8000/api/items
+> Cookie: sid=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}

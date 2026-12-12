@@ -1,0 +1,12 @@
+Test 06 [SR4 / QAS2] user1 GETs user2's item
+Timestamp: 2026-12-09T14:07:01
+Verdict: PASS
+Note: got 404, expected 404
+
+--- user1 GET victim item
+> GET http://localhost:8000/api/items/6
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: application/json
+< Content-Length: 22
+< Body: {"error":"not found"}

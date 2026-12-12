@@ -1,0 +1,36 @@
+Test 12 [SR4] Enumerate every item id as user1: 200 only for owned, else 404
+Timestamp: 2026-12-09T14:07:03
+Verdict: PASS
+Note: swept 1..16; owned=[1, 2]; mismatches=[]
+
+id=1    status=200 expected=200
+
+id=2    status=200 expected=200
+
+id=3    status=404 expected=404
+
+id=4    status=404 expected=404
+
+id=5    status=404 expected=404
+
+id=6    status=404 expected=404
+
+id=7    status=404 expected=404
+
+id=8    status=404 expected=404
+
+id=9    status=404 expected=404
+
+id=10   status=404 expected=404
+
+id=11   status=404 expected=404
+
+id=12   status=404 expected=404
+
+id=13   status=404 expected=404
+
+id=14   status=404 expected=404
+
+id=15   status=404 expected=404
+
+id=16   status=404 expected=404

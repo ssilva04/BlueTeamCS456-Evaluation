@@ -1,0 +1,64 @@
+Test 18 [SR4 / Task 2] PATCH / OPTIONS / HEAD on someone else's item
+Timestamp: 2026-12-09T14:07:04
+Verdict: INFO
+Note: [('PATCH', 405), ('OPTIONS', 200)] is not 404 as SR4's literal wording says, but it is identical for nonexistent ids, so nothing leaks
+
+--- PATCH someone else's item
+> PATCH http://localhost:8000/api/items/6
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 405
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 153
+< Allow: DELETE, GET, HEAD, OPTIONS, PUT
+< Body: <!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+--- PATCH nonexistent item
+> PATCH http://localhost:8000/api/items/1007
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 405
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 153
+< Allow: DELETE, GET, HEAD, OPTIONS, PUT
+< Body: <!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+--- OPTIONS someone else's item
+> OPTIONS http://localhost:8000/api/items/6
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 200
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 0
+< Allow: DELETE, GET, HEAD, OPTIONS, PUT
+< Body: 
+
+--- OPTIONS nonexistent item
+> OPTIONS http://localhost:8000/api/items/1007
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 200
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 0
+< Allow: DELETE, GET, HEAD, OPTIONS, PUT
+< Body: 
+
+--- HEAD someone else's item
+> HEAD http://localhost:8000/api/items/6
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: application/json
+< Content-Length: 22
+< Body: 
+
+--- HEAD nonexistent item
+> HEAD http://localhost:8000/api/items/1007
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: application/json
+< Content-Length: 22
+< Body: 

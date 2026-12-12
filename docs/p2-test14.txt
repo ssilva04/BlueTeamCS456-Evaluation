@@ -1,0 +1,30 @@
+Test 14 [Task 2 (IDOR)] PUT with owner_id/id in body must not transfer ownership
+Timestamp: 2026-12-09T14:07:03
+Verdict: PASS
+Note: user1 GET=200, user2 GET=404
+
+--- user1 PUT own item with owner_id=user2's id
+> PUT http://localhost:8000/api/items/7
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+> Content-Type: application/json
+> Body: {"name": "p2-own", "quantity": 1, "owner_id": 2, "id": 999999}
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 12
+< Body: {"ok":true}
+
+--- user1 re-reads item
+> GET http://localhost:8000/api/items/7
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 60
+< Body: {"item":{"id":7,"name":"p2-own","owner_id":1,"quantity":1}}
+
+--- user2 tries to read it
+> GET http://localhost:8000/api/items/7
+> Cookie: sid=7nkApFov4Ou6_CQnuPN8KC69BPAn8Z-GzORH-YYWb0w
+< HTTP 404
+< Content-Type: application/json
+< Content-Length: 22
+< Body: {"error":"not found"}

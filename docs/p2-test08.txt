@@ -1,0 +1,20 @@
+Test 08 [SR4] user1 DELETEs user2's item; item must survive
+Timestamp: 2026-12-09T14:07:01
+Verdict: PASS
+Note: DELETE=404, owner GET=200
+
+--- user1 DELETE victim item
+> DELETE http://localhost:8000/api/items/6
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: application/json
+< Content-Length: 22
+< Body: {"error":"not found"}
+
+--- owner re-reads item
+> GET http://localhost:8000/api/items/6
+> Cookie: sid=7nkApFov4Ou6_CQnuPN8KC69BPAn8Z-GzORH-YYWb0w
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 63
+< Body: {"item":{"id":6,"name":"p2-victim","owner_id":2,"quantity":7}}

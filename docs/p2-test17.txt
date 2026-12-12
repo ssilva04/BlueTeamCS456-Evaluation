@@ -1,0 +1,120 @@
+Test 17 [Task 2] Malformed item ids return clean 4xx, never 5xx
+Timestamp: 2026-12-09T14:07:04
+Verdict: PASS
+Note: {'abc': 404, '-1': 404, '0': 404, '1.5': 404, '1/': 404, '1%20': 404, '%00': 404, '1;2': 404, '1%27': 404, '..%2Fitems%2F1': 404}
+
+--- GET /api/items/abc
+> GET http://localhost:8000/api/items/abc
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+--- GET /api/items/-1
+> GET http://localhost:8000/api/items/-1
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+--- GET /api/items/0
+> GET http://localhost:8000/api/items/0
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: application/json
+< Content-Length: 22
+< Body: {"error":"not found"}
+
+--- GET /api/items/1.5
+> GET http://localhost:8000/api/items/1.5
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+--- GET /api/items/1/
+> GET http://localhost:8000/api/items/1/
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+--- GET /api/items/1%20
+> GET http://localhost:8000/api/items/1%20
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+--- GET /api/items/%00
+> GET http://localhost:8000/api/items/%00
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+--- GET /api/items/1;2
+> GET http://localhost:8000/api/items/1;2
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+--- GET /api/items/1%27
+> GET http://localhost:8000/api/items/1%27
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+--- GET /api/items/..%2Fitems%2F1
+> GET http://localhost:8000/api/items/..%2Fitems%2F1
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 404
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>

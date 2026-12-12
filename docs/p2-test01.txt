@@ -1,0 +1,11 @@
+Test 01 [SR3] Protected endpoint with no cookie
+Timestamp: 2026-12-09T14:06:36
+Verdict: PASS
+Note: got 401, expected 401
+
+--- GET /api/items, no cookie
+> GET http://localhost:8000/api/items
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}

@@ -1,0 +1,31 @@
+Test 05 [SR3 / SR6] Replay of a sid after logout
+Timestamp: 2026-12-09T14:06:59
+Verdict: PASS
+Note: before=200, after=401
+
+--- Before logout (control)
+> GET http://localhost:8000/api/items
+> Cookie: sid=EJ8Xljl2wvosGLS8Qry28nFQ4nEkY4PrJBRXDFScqbA
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 120
+< Body: {"items":[{"id":1,"name":"Laptop","owner_id":1,"quantity":1},{"id":2,"name":"USB-C cables","owner_id":1,"quantity":4}]}
+
+--- Logout
+> POST http://localhost:8000/api/logout
+> Cookie: sid=EJ8Xljl2wvosGLS8Qry28nFQ4nEkY4PrJBRXDFScqbA
+> Content-Type: application/json
+> Body: {}
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 12
+< Set-Cookie: sid=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; HttpOnly; Path=/; SameSite=Strict
+< Body: {"ok":true}
+
+--- Replay old sid after logout
+> GET http://localhost:8000/api/items
+> Cookie: sid=EJ8Xljl2wvosGLS8Qry28nFQ4nEkY4PrJBRXDFScqbA
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}

@@ -1,0 +1,110 @@
+Test 04 [SR3] All protected endpoints x {no cookie, anonymous sid}
+Timestamp: 2026-12-09T14:06:55
+Verdict: PASS
+Note: non-401: []; item intact: True
+
+--- no cookie: GET /api/items
+> GET http://localhost:8000/api/items
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- no cookie: POST /api/items
+> POST http://localhost:8000/api/items
+> Content-Type: application/json
+> Body: {"name": "x", "quantity": 1}
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- no cookie: GET /api/items/6
+> GET http://localhost:8000/api/items/6
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- no cookie: PUT /api/items/6
+> PUT http://localhost:8000/api/items/6
+> Content-Type: application/json
+> Body: {"quantity": 0}
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- no cookie: DELETE /api/items/6
+> DELETE http://localhost:8000/api/items/6
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- no cookie: GET /api/admin/users
+> GET http://localhost:8000/api/admin/users
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- anonymous sid: GET /api/items
+> GET http://localhost:8000/api/items
+> Cookie: sid=hXsdPc66sec8a-VEZ5Zi8ED68Om3qd2D2C0e3wRmufY
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- anonymous sid: POST /api/items
+> POST http://localhost:8000/api/items
+> Cookie: sid=hXsdPc66sec8a-VEZ5Zi8ED68Om3qd2D2C0e3wRmufY
+> Content-Type: application/json
+> Body: {"name": "x", "quantity": 1}
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- anonymous sid: GET /api/items/6
+> GET http://localhost:8000/api/items/6
+> Cookie: sid=hXsdPc66sec8a-VEZ5Zi8ED68Om3qd2D2C0e3wRmufY
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- anonymous sid: PUT /api/items/6
+> PUT http://localhost:8000/api/items/6
+> Cookie: sid=hXsdPc66sec8a-VEZ5Zi8ED68Om3qd2D2C0e3wRmufY
+> Content-Type: application/json
+> Body: {"quantity": 0}
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- anonymous sid: DELETE /api/items/6
+> DELETE http://localhost:8000/api/items/6
+> Cookie: sid=hXsdPc66sec8a-VEZ5Zi8ED68Om3qd2D2C0e3wRmufY
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- anonymous sid: GET /api/admin/users
+> GET http://localhost:8000/api/admin/users
+> Cookie: sid=hXsdPc66sec8a-VEZ5Zi8ED68Om3qd2D2C0e3wRmufY
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}
+
+--- Owner re-reads victim item (must be unchanged and still present)
+> GET http://localhost:8000/api/items/6
+> Cookie: sid=7nkApFov4Ou6_CQnuPN8KC69BPAn8Z-GzORH-YYWb0w
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 63
+< Body: {"item":{"id":6,"name":"p2-victim","owner_id":2,"quantity":7}}

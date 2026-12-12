@@ -1,0 +1,12 @@
+Test 02 [SR3 / QAS1] Anonymous (pre-login) sid on protected endpoint
+Timestamp: 2026-12-09T14:06:38
+Verdict: PASS
+Note: got 401, expected 401
+
+--- GET /api/items with anonymous sid
+> GET http://localhost:8000/api/items
+> Cookie: sid=hXsdPc66sec8a-VEZ5Zi8ED68Om3qd2D2C0e3wRmufY
+< HTTP 401
+< Content-Type: application/json
+< Content-Length: 36
+< Body: {"error":"authentication required"}

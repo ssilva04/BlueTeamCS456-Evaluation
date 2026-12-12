@@ -1,0 +1,20 @@
+Test 11 [SR4] GET /api/items only lists own items; owner_id param ignored
+Timestamp: 2026-12-09T14:07:03
+Verdict: PASS
+Note: owners seen={1}, filter changed result=False
+
+--- plain list
+> GET http://localhost:8000/api/items
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 120
+< Body: {"items":[{"id":1,"name":"Laptop","owner_id":1,"quantity":1},{"id":2,"name":"USB-C cables","owner_id":1,"quantity":4}]}
+
+--- list with owner_id=<victim owner>
+> GET http://localhost:8000/api/items?owner_id=2&user_id=2
+> Cookie: sid=bznrJIq1NpgE6rQKxILlNPqVNWXog1_hK39FQ2KDNQk
+< HTTP 200
+< Content-Type: application/json
+< Content-Length: 120
+< Body: {"items":[{"id":1,"name":"Laptop","owner_id":1,"quantity":1},{"id":2,"name":"USB-C cables","owner_id":1,"quantity":4}]}
