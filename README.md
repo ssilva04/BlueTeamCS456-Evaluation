@@ -1,14 +1,14 @@
 This Repository is based on Blue Team's MP2. 
-The only files that are different are 
-
-**Folders:**
-__pycache__
-.pytest_cache
-Task2_Exploit_Package
-
-**Files:**
-test_requirements.py
-Blue Team audited by WebBrosers.pdf (The actual Evaluation of the team)
+The only files that are different are   
+  
+**Folders:**  
+__pycache__  
+.pytest_cache  
+Task2_Exploit_Package  
+  
+**Files:**  
+test_requirements.py  
+Blue Team audited by WebBrosers.pdf (The actual Evaluation of the team)  
 
 # Group-Project-2 - CSU Info
 
